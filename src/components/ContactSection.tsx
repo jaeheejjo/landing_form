@@ -84,9 +84,17 @@ export default function ContactSection() {
       return;
     }
     setLoading(true);
-    // 실제 백엔드 연동 전 시뮬레이션
-    await new Promise((r) => setTimeout(r, 1000));
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
     setLoading(false);
+    if (!res.ok) {
+      const data = await res.json();
+      alert("제출 중 오류가 발생했습니다: " + (data.error ?? "알 수 없는 오류"));
+      return;
+    }
     setSubmitted(true);
     setForm(initialForm);
   };
